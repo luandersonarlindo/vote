@@ -4,24 +4,12 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "topic")
-public class Topic {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Topic extends BaseEntity {
 
     @Column(name = "name")
     private String name;
 
     public Topic(){}
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     public String getName() {
         return name;

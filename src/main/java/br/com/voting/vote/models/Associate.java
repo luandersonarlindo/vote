@@ -5,11 +5,7 @@ import jakarta.persistence.*;
 
 @Entity
 @Table(name = "associate")
-public class Associate {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+public class Associate extends BaseEntity {
 
     @Column(name = "name")
     private String name;
@@ -18,14 +14,6 @@ public class Associate {
     private String cpf;
 
     public Associate() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
     }
 
     public String getName() {

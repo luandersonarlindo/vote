@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Controller para operações relacionadas a Associados
+ */
 @RestController
 @RequestMapping("/associate")
 public class AssociateController {
@@ -24,27 +27,25 @@ public class AssociateController {
 
     @PostMapping
     public ResponseEntity<Void> create(@RequestBody AssociateDTO associateDTO) {
-        associateService.createAssociate(associateDTO);
+        associateService.createFromDTO(associateDTO);
         return new ResponseEntity<>(HttpStatus.CREATED);
     }
 
     @GetMapping(path = "{id}")
     public ResponseEntity<Associate> getById(@PathVariable("id") String id) {
-        return ResponseEntity.ok(associateService.findById(id));
+        return ResponseEntity.ok(associateService.findByStringId(id));
     }
 
     @DeleteMapping(path = "{id}")
     public ResponseEntity<Void> removeAssociate(@PathVariable("id") String id) {
-        associateService.deleteAssociate(id);
+        associateService.deleteByStringId(id);
         return ResponseEntity.noContent().build();
     }
 
     @PutMapping(path = "{id}")
     public ResponseEntity<Void> updateAssociate(@PathVariable("id") String id,
                                                 @RequestBody AssociateDTO associateDTO) {
-        associateService.updateAssociate(associateDTO, id);
+        associateService.updateFromDTO(associateDTO, id);
         return ResponseEntity.noContent().build();
     }
-
-
 }
